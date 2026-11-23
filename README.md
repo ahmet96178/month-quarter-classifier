@@ -57,3 +57,10 @@ fiscal quarter than the caller expects. Construct dates with `Date.UTC(...)`
 when the calendar month matters. The library does not silently convert, because
 guessing the caller's intended timezone is worse than requiring them to be
 explicit.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
